@@ -15,7 +15,6 @@ export class Cars {
   loadError = false;
   offlineCatalog = false;
   failedImages = new Set<string>();
-  orderMessage = '';
   private requestId = 0;
   http = inject(HttpClient);
   cars: any = [];
@@ -122,7 +121,6 @@ export class Cars {
   }
 
   selectCar(title: string) {
-    this.orderMessage = '';
     this.orderForm.controls.car.setValue(title);
   }
 
@@ -133,7 +131,7 @@ export class Cars {
     }
 
     // Portfolio demonstration: no personal information is sent to a server.
-    this.orderMessage = 'Демонстрационная заявка принята. Данные не отправлены.';
+    window.alert('Демонстрационная заявка успешно принята!');
     this.orderForm.reset();
   }
 }

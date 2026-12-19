@@ -112,9 +112,6 @@
         <button class="button" type="submit" id="order-action" [disabled]="!orderForm.valid">
           Забронировать
         </button>
-        @if (orderMessage) {
-          <p class="order-message" role="status">{{orderMessage}}</p>
-        }
       </div>
     </form>
   </div>
