@@ -1,5 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Component, inject } from '@angular/core';
+import { timeout } from 'rxjs';
+import { DEMO_CARS } from './demo-cars';
 import { ReactiveFormsModule, FormGroup, FormControl, Validators } from '@angular/forms';
 
 @Component({
@@ -11,6 +13,8 @@ import { ReactiveFormsModule, FormGroup, FormControl, Validators } from '@angula
 export class Cars {
   loading = false;
   loadError = false;
+  offlineCatalog = false;
+  failedImages = new Set<string>();
   orderMessage = '';
   private requestId = 0;
   http = inject(HttpClient);
@@ -68,22 +72,34 @@ export class Cars {
     const id = ++this.requestId;
     this.loading = true;
     this.loadError = false;
+    this.offlineCatalog = false;
     this.cars = [];
     this.http
       .get<any[]>('https://testologia.ru/cars-data', { params: { filter } })
+      .pipe(timeout(5000))
       .subscribe({
         next: (data) => {
           if (id !== this.requestId) return;
-          this.cars = Array.isArray(data) ? data : [];
+          if (!Array.isArray(data) || (!filter && data.length === 0)) {
+            this.useDemoCatalog(filter);
+            return;
+          }
+          this.cars = data;
           this.loading = false;
-          this.loadError = !Array.isArray(data);
         },
         error: () => {
           if (id !== this.requestId) return;
-          this.loading = false;
-          this.loadError = true;
+          this.useDemoCatalog(filter);
         },
       });
+  }
+
+  private useDemoCatalog(filter: string) {
+    this.cars = DEMO_CARS.filter((car) =>
+      car.title.toLowerCase().includes(filter.toLowerCase())
+    );
+    this.loading = false;
+    this.offlineCatalog = true;
   }
 
   changeFilter(filter: any, carsContent: HTMLElement) {

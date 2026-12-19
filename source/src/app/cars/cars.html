@@ -59,9 +59,18 @@
         } @else if (cars.length === 0) {
           <p class="catalog-status">Автомобили не найдены.</p>
         }
+        @if (offlineCatalog) {
+          <div class="catalog-status">Демонстрационный каталог: данные из курса.
+            <button type="button" class="retry-button" (click)="retryCars()">Обновить</button>
+          </div>
+        }
         @for (car of cars; track car.title) {
         <article class="car">
-          <img src="{{car.image}}" [alt]="car.title" />
+          @if (failedImages.has(car.image)) {
+            <div class="car-photo-placeholder" aria-label="Фото недоступно">Фото недоступно</div>
+          } @else {
+            <img src="{{car.image}}" [alt]="car.title" loading="lazy" (error)="failedImages.add(car.image)" />
+          }
           <div class="car-details">
             <h4>{{car.title}}</h4>
             <p>{{car.text}}</p>

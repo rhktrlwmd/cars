@@ -539,3 +539,18 @@ button:focus-visible, a:focus-visible, input:focus-visible {
     line-height: 1.3;
   }
 }
+
+.car-photo-placeholder {
+  width: 55%;
+  min-height: 180px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #434343;
+  color: #d4d4d4;
+  letter-spacing: normal;
+  align-self: center;
+  box-sizing: border-box;
+}
+@media (max-width: 1050px) {
+  .car-photo-placeholder { width: 100%; }
+}

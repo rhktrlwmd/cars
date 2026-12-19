@@ -13,13 +13,13 @@ Angular 20, TypeScript, HTML, CSS, Angular Reactive Forms, HTTP API, GitHub Page
 ## Features
 
 - Car catalogue with brand filters.
-- Catalogue loading and error states.
+- Catalogue loading and a local fallback dataset from the course.
 - Responsive layout for desktop, tablet and mobile screens.
 - Demonstration booking form with validation. It does not submit personal
   data or create real bookings.
 
 The catalogue depends on the external course endpoint
-`https://testologia.ru/cars-data`. Its availability is not guaranteed.
+`https://testologia.ru/cars-data`. If the endpoint is unavailable, the original course sample data are used instead. Some car photos are still hosted by the course provider and may be unavailable.
 
 ## Source code
 
