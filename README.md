@@ -1,28 +1,47 @@
-# Car Rental Website
+# Cars — Luxury Car Rental Website
 
-A car rental web application created while
-following an online web development course.
+A web development practice project created by following an online course.
+The original course design is retained; this revision improves mobile layout
+and basic form behaviour.
 
-## Technologies
+**Live demo:** https://rhktrlwmd.github.io/cars/
 
-- Angular
-- TypeScript
-- HTML
-- CSS
+## Technology
+
+Angular 20, TypeScript, HTML, CSS, Angular Reactive Forms, HTTP API, GitHub Pages.
 
 ## Features
 
-- Car catalogue
-- Brand filtering
-- Booking form
-- Form validation
-- External API integration
+- Car catalogue with brand filters.
+- Catalogue loading and error states.
+- Responsive layout for desktop, tablet and mobile screens.
+- Demonstration booking form with validation. It does not submit personal
+  data or create real bookings.
 
-## Live Demo
+The catalogue depends on the external course endpoint
+`https://testologia.ru/cars-data`. Its availability is not guaranteed.
 
-https://rhktrlwmd.github.io/cars/
+## Source code
 
-## Project Status
+The original Angular project and readable source files are in [source/](source/). The root contains the production build used by GitHub Pages.
 
-Learning project. Some features may not
-work as intended.
+## Local development
+
+With a compatible Node.js version and npm installed:
+
+```bash
+cd source
+npm ci
+npm start
+```
+
+Open the URL shown by Angular CLI (normally localhost:4200).
+
+## Production build
+
+```bash
+npm run build
+```
+
+The generated static site is in `dist/demo/browser/`. The production base URL
+is `/cars/`, matching the existing GitHub Pages project.
